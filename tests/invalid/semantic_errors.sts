@@ -1,0 +1,17 @@
+-- Prueba de errores semánticos: variables no declaradas, aridad y asignación a función
+
+-- 1. Variable no declarada
+x = no_declarada + 5;
+
+funcion multiplicar(a: entero, b: entero): entero {
+    retornar a * b;
+}
+
+-- 2. Llamada con número incorrecto de argumentos
+res = multiplicar(10);
+
+-- 3. Asignación ilegal a una función
+multiplicar = 42;
+
+-- 4. Llamada a función inexistente
+otro = funcion_desconocida(1, 2);

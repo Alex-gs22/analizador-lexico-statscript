@@ -1,0 +1,11 @@
+-- Prueba de errores sintácticos con recuperación en modo pánico
+
+-- 1. Paréntesis no balanceados
+valor = (10 + 5 * 2;
+
+-- 2. Falta de punto y coma
+siguiente = 20
+valido = 30;
+
+-- 3. Palabra clave mal ubicada
+calcular de precio;

@@ -1,0 +1,40 @@
+-- Programa válido complejo: integración de análisis CSV, funciones, alcances y flujo anidado
+
+umbral_alto = 250.0;
+
+funcion aplicar_margen(valor: flotante, tasa: flotante): flotante {
+    incremento = valor * tasa;
+    retornar valor + incremento;
+}
+
+funcion contar_sobre_umbral(limite: flotante, pasos: entero): entero {
+    contador = 0;
+    iteracion = 1;
+    mientras iteracion <= pasos {
+        estimado = iteracion * 100.0;
+        si estimado >= limite {
+            contador = contador + 1;
+        }
+        iteracion = iteracion + 1;
+    }
+    retornar contador;
+}
+
+cargar "ventas_2024.csv";
+
+promedio_precio = calcular promedio de precio;
+total_ventas = calcular suma de ventas;
+precio_proyectado = aplicar_margen(promedio_precio, 0.16);
+escalones = contar_sobre_umbral(umbral_alto, 4);
+
+mostrar promedio_precio;
+mostrar precio_proyectado;
+mostrar total_ventas;
+mostrar escalones;
+
+filtrar precio > 100 y categoria == "electrónica";
+ordenar precio descendente;
+agrupar por departamento;
+graficar barras de ventas;
+exportar "reporte_integral.csv";
+mostrar datos;

@@ -1,0 +1,32 @@
+-- Prueba de funciones, variables globales/locales y control de flujo anidado
+
+factor_global = 2;
+
+funcion sumar_rango(inicio: entero, fin: entero): entero {
+    acumulado = 0;
+    indice = inicio;
+    mientras indice <= fin {
+        si indice % 2 == 0 {
+            acumulado = acumulado + indice * factor_global;
+        } sino {
+            acumulado = acumulado + indice;
+        }
+        indice = indice + 1;
+    }
+    retornar acumulado;
+}
+
+funcion clasificar_nota(valor: entero): cadena {
+    si valor >= 90 {
+        retornar "Excelente";
+    } sino si valor >= 70 {
+        retornar "Aprobado";
+    } sino {
+        retornar "Insuficiente";
+    }
+}
+
+total = sumar_rango(1, 5);
+nivel = clasificar_nota(85);
+mostrar total;
+mostrar nivel;

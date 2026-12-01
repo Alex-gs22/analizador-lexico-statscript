@@ -1,0 +1,19 @@
+-- Ejemplo educativo 1: Sucesión de Fibonacci recursiva e iteración
+
+funcion fib(n: entero): entero {
+    si n <= 1 {
+        retornar n;
+    } sino {
+        retornar fib(n - 1) + fib(n - 2);
+    }
+}
+
+objetivo = fib(6);
+mostrar objetivo;
+
+indice = 0;
+mientras indice <= 6 {
+    valor = fib(indice);
+    mostrar valor;
+    indice = indice + 1;
+}

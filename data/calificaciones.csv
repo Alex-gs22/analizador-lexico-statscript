@@ -1,0 +1,13 @@
+materia,semestre,calificacion,asistencia,extra,reprobado
+Compiladores,9,92,95,4.0,0
+Compiladores,9,78,88,2.5,0
+Compiladores,9,54,70,1.0,1
+Sistemas,8,85,92,3.0,0
+Sistemas,8,45,60,0.0,1
+Sistemas,8,96,98,2.0,0
+Redes,8,72,85,3.5,0
+Redes,8,64,78,2.0,0
+Redes,8,38,55,0.0,1
+Matemáticas,7,88,90,4.5,0
+Matemáticas,7,58,74,1.5,1
+Matemáticas,7,81,84,2.0,0

@@ -459,10 +459,10 @@ class Parser:
         return ExportarStmt(archivo=archivo.value, line=kw.line, column=kw.column)
 
     def _asignacion(self) -> AsignacionStmt:
-        """asignacion → ID ASIGNAR expresion"""
+        """asignacion → ID ASIGNAR condicion"""
         nombre = self._avanzar()
         self._esperar('ASIGNAR', "Se esperaba '=' después del identificador")
-        expr = self._expresion()
+        expr = self._condicion()
         return AsignacionStmt(
             nombre=nombre.value,
             expresion=expr,

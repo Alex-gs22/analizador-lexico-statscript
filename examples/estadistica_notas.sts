@@ -1,0 +1,27 @@
+-- Ejemplo educativo 3: Estadística de calificaciones escolares
+
+funcion ponderar(calif: flotante, bono: flotante): flotante {
+    total = calif + bono;
+    si total > 100.0 {
+        retornar 100.0;
+    }
+    retornar total;
+}
+
+cargar "calificaciones.csv";
+
+media_clase = calcular promedio de calificacion;
+mediana_clase = calcular mediana de calificacion;
+desv_clase = calcular desviacion de calificacion;
+
+mostrar media_clase;
+mostrar mediana_clase;
+mostrar desv_clase;
+
+media_ajustada = ponderar(media_clase, 5.0);
+mostrar media_ajustada;
+
+filtrar calificacion >= 70 y asistencia >= 80;
+agrupar por materia;
+graficar histograma de calificacion;
+exportar "aprobados.csv";

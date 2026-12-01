@@ -1,0 +1,19 @@
+-- Ejemplo educativo 2: Análisis de ventas con descuento comercial
+
+funcion aplicar_descuento(monto: flotante, porcentaje: flotante): flotante {
+    descuento = monto * (porcentaje / 100.0);
+    retornar monto - descuento;
+}
+
+cargar "ventas_2024.csv";
+
+promedio_base = calcular promedio de precio;
+precio_con_descuento = aplicar_descuento(promedio_base, 15.0);
+
+mostrar promedio_base;
+mostrar precio_con_descuento;
+
+filtrar categoria == "electrónica" y cantidad >= 5;
+ordenar ventas descendente;
+graficar barras de ventas;
+exportar "ventas_electronicas.csv";

@@ -1,0 +1,6 @@
+-- Prueba de error en tiempo de ejecución: división por cero
+
+numerador = 100;
+divisor = 0;
+cociente = numerador / divisor;
+mostrar cociente;

@@ -1,0 +1,17 @@
+-- Prueba de errores de tipo: operaciones incompatibles, retorno incorrecto y columnas
+
+-- 1. Operación inválida entre cadena y entero
+texto = "hola";
+resultado = texto + 5;
+
+-- 2. Retorno de tipo incorrecto
+funcion obtener_entero(n: entero): entero {
+    retornar "no_es_entero";
+}
+
+-- 3. Comparación entre tipos incompatibles
+bandera = "texto" > 10;
+
+-- 4. Función estadística numérica sobre columna de tipo cadena
+cargar "ventas_2024.csv";
+calcular promedio de categoria;

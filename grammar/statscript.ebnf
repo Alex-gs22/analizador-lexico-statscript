@@ -41,7 +41,7 @@ ordenar_cmd      = "ordenar" id_o_obj [ "ascendente" | "descendente" ] ;
 agrupar_cmd      = "agrupar" "por" id_o_obj ;
 graficar_cmd     = "graficar" tipo_grafica "de" id_o_obj [ "," id_o_obj ] ;
 exportar_cmd     = "exportar" CADENA ;
-asignacion_cmd   = ID "=" expresion ;
+asignacion_cmd   = ID "=" condicion ;
 llamada_stmt     = llamada_func ;
 
 condicion        = conjuncion { "o" conjuncion } ;

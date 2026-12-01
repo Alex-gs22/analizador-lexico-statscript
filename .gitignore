@@ -24,3 +24,6 @@ Thumbs.db
 dist/
 build/
 *.egg-info/
+
+# Compiler runtime outputs
+output/

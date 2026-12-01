@@ -1,0 +1,11 @@
+departamento,categoria,precio,cantidad,ventas
+Norte,electrónica,450.0,8,3600.0
+Centro,electrónica,120.0,6,720.0
+Sur,hogar,85.0,10,850.0
+Norte,electrónica,299.5,5,1497.5
+Centro,oficina,150.0,4,600.0
+Sur,electrónica,95.0,12,1140.0
+Norte,hogar,210.0,7,1470.0
+Centro,electrónica,580.0,9,5220.0
+Sur,oficina,65.0,15,975.0
+Norte,electrónica,180.0,11,1980.0

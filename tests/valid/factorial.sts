@@ -1,0 +1,13 @@
+-- Cálculo recursivo de factorial con tipado explícito
+
+funcion factorial(n: entero): entero {
+    si n <= 1 {
+        retornar 1;
+    } sino {
+        retornar n * factorial(n - 1);
+    }
+}
+
+numero = 5;
+resultado = factorial(numero);
+mostrar resultado;
