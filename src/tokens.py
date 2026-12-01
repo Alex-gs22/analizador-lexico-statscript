@@ -52,6 +52,20 @@ LANGUAGE_OBJECTS = frozenset({
     'REGISTROS',
 })
 
+CONTROL_FLOW = frozenset({
+    'SI',
+    'SINO',
+    'MIENTRAS',
+    'FUNCION',
+    'RETORNAR',
+})
+
+DATA_TYPES = frozenset({
+    'TIPO_ENTERO',
+    'TIPO_FLOTANTE',
+    'TIPO_CADENA',
+})
+
 RELATIONAL_OPERATORS = frozenset({
     'MAYOR',
     'MENOR',
@@ -88,6 +102,9 @@ SEPARATORS = frozenset({
     'COMA',
     'LPAREN',
     'RPAREN',
+    'LLLAVE',
+    'RLLAVE',
+    'DOS_PUNTOS',
 })
 
 OTHERS = frozenset({
@@ -132,6 +149,14 @@ KEYWORD_LEXEMES = {
     'datos': 'DATOS',
     'columnas': 'COLUMNAS',
     'registros': 'REGISTROS',
+    'si': 'SI',
+    'sino': 'SINO',
+    'mientras': 'MIENTRAS',
+    'funcion': 'FUNCION',
+    'retornar': 'RETORNAR',
+    'entero': 'TIPO_ENTERO',
+    'flotante': 'TIPO_FLOTANTE',
+    'cadena': 'TIPO_CADENA',
 }
 
 TOKEN_TYPES = {
@@ -142,6 +167,8 @@ TOKEN_TYPES = {
     'MODIFIERS': MODIFIERS,
     'LOGICAL_OPERATORS': LOGICAL_OPERATORS,
     'LANGUAGE_OBJECTS': LANGUAGE_OBJECTS,
+    'CONTROL_FLOW': CONTROL_FLOW,
+    'DATA_TYPES': DATA_TYPES,
     'RELATIONAL_OPERATORS': RELATIONAL_OPERATORS,
     'ARITHMETIC_OPERATORS': ARITHMETIC_OPERATORS,
     'ASSIGNMENTS': ASSIGNMENTS,

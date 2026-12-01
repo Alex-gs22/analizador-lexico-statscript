@@ -1,10 +1,11 @@
-from typing import List, Any
+from typing import List, Any, Optional
 from token_model import Token
 from tokens import KEYWORD_LEXEMES
+from errors import ErrorReporter
 
 
 class Scanner:
-    def __init__(self, source: str):
+    def __init__(self, source: str, error_reporter: Optional[ErrorReporter] = None):
         self.source = source
         self.tokens: List[Token] = []
         self.begin = 0
@@ -13,6 +14,7 @@ class Scanner:
         self.column = 1
         self.position = 0
         self.keywords = KEYWORD_LEXEMES
+        self.error_reporter = error_reporter
 
     def scan_tokens(self) -> List[Token]:
         while not self.is_at_end():
@@ -33,6 +35,12 @@ class Scanner:
             self.add_token("LPAREN")
         elif c == ')':
             self.add_token("RPAREN")
+        elif c == '{':
+            self.add_token("LLLAVE")
+        elif c == '}':
+            self.add_token("RLLAVE")
+        elif c == ':':
+            self.add_token("DOS_PUNTOS")
 
         elif c == '=':
             self.add_token("IGUAL" if self.match('=') else "ASIGNAR")
@@ -100,15 +108,18 @@ class Scanner:
         self.tokens.append(token)
 
     def add_error(self, value: str, message: str):
+        col = self.token_start_column()
         token = Token(
             type="ERROR",
             value=value,
             line=self.line,
-            column=self.token_start_column(),
+            column=col,
             position=self.begin,
             error_message=message
         )
         self.tokens.append(token)
+        if self.error_reporter is not None:
+            self.error_reporter.report("LEXER", self.line, col, message, lexeme=value)
 
     def token_start_column(self) -> int:
         i = self.begin - 1

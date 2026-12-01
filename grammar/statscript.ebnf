@@ -1,0 +1,75 @@
+(* Gramática formal EBNF de StatScript (Fase 2: Compilador Completo) *)
+
+programa         = { declaracion } EOF ;
+
+declaracion      = funcion_decl
+                 | sentencia ;
+
+funcion_decl     = "funcion" ID "(" [ parametros ] ")" [ ":" tipo ] bloque ;
+parametros       = parametro { "," parametro } ;
+parametro        = ID [ ":" tipo ] ;
+tipo             = "entero" | "flotante" | "cadena" ;
+
+bloque           = "{" { sentencia } "}" ;
+
+sentencia        = si_stmt
+                 | mientras_stmt
+                 | retornar_stmt
+                 | comando ";" ;
+
+si_stmt          = "si" condicion bloque [ "sino" ( si_stmt | bloque ) ] ;
+mientras_stmt    = "mientras" condicion bloque ;
+retornar_stmt    = "retornar" [ expresion ] ";" ;
+
+comando          = cargar_cmd
+                 | mostrar_cmd
+                 | calcular_cmd
+                 | filtrar_cmd
+                 | ordenar_cmd
+                 | agrupar_cmd
+                 | graficar_cmd
+                 | exportar_cmd
+                 | asignacion_cmd
+                 | llamada_stmt ;
+
+cargar_cmd       = "cargar" CADENA ;
+mostrar_cmd      = "mostrar" ( "datos" | "columnas" | "registros" | expresion ) ;
+calcular_cmd     = calcular_expr ;
+calcular_expr    = "calcular" funcion_stat "de" id_o_obj [ "," id_o_obj ] [ op_arit factor_simple ] ;
+filtrar_cmd      = "filtrar" condicion ;
+ordenar_cmd      = "ordenar" id_o_obj [ "ascendente" | "descendente" ] ;
+agrupar_cmd      = "agrupar" "por" id_o_obj ;
+graficar_cmd     = "graficar" tipo_grafica "de" id_o_obj [ "," id_o_obj ] ;
+exportar_cmd     = "exportar" CADENA ;
+asignacion_cmd   = ID "=" expresion ;
+llamada_stmt     = llamada_func ;
+
+condicion        = conjuncion { "o" conjuncion } ;
+conjuncion       = negacion { "y" negacion } ;
+negacion         = "no" negacion
+                 | comparacion ;
+comparacion      = expresion [ op_relacional expresion ] ;
+
+expresion        = termino { ( "+" | "-" ) termino } ;
+termino          = unario { ( "*" | "/" | "%" ) unario } ;
+unario           = "-" unario
+                 | primario ;
+primario         = ENTERO
+                 | FLOTANTE
+                 | CADENA
+                 | calcular_expr
+                 | llamada_func
+                 | ID
+                 | "(" condicion ")" ;
+
+llamada_func     = ID "(" [ argumentos ] ")" ;
+argumentos       = expresion { "," expresion } ;
+
+factor_simple    = ENTERO | FLOTANTE | CADENA | ID | "(" expresion ")" ;
+id_o_obj         = ID | "datos" | "columnas" | "registros" ;
+
+funcion_stat     = "promedio" | "mediana" | "moda" | "desviacion" | "varianza"
+                 | "conteo" | "suma" | "minimo" | "maximo" | "correlacion" ;
+tipo_grafica     = "barras" | "lineas" | "pastel" | "dispersion" | "histograma" ;
+op_relacional    = ">" | "<" | ">=" | "<=" | "==" | "!=" ;
+op_arit          = "+" | "-" | "*" | "/" | "%" ;

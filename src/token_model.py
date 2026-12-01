@@ -11,6 +11,8 @@ from tokens import (
     MODIFIERS,
     LOGICAL_OPERATORS,
     LANGUAGE_OBJECTS,
+    CONTROL_FLOW,
+    DATA_TYPES,
     RELATIONAL_OPERATORS,
     ARITHMETIC_OPERATORS,
     ASSIGNMENTS,
@@ -77,6 +79,8 @@ class Token:
     def is_modifier(self) -> bool: return self.type in MODIFIERS
     def is_logical_operator(self) -> bool: return self.type in LOGICAL_OPERATORS
     def is_language_object(self) -> bool: return self.type in LANGUAGE_OBJECTS
+    def is_control_flow(self) -> bool: return self.type in CONTROL_FLOW
+    def is_data_type(self) -> bool: return self.type in DATA_TYPES
     def is_relational_operator(self) -> bool: return self.type in RELATIONAL_OPERATORS
     def is_arithmetic_operator(self) -> bool: return self.type in ARITHMETIC_OPERATORS
     def is_assignment(self) -> bool: return self.type in ASSIGNMENTS
@@ -152,11 +156,21 @@ class Token:
     def is_flotante(self) -> bool: return self.is_("FLOTANTE")
     def is_cadena(self) -> bool: return self.is_("CADENA")
 
+    # Control de flujo y funciones
+    def is_si(self) -> bool: return self.is_("SI")
+    def is_sino(self) -> bool: return self.is_("SINO")
+    def is_mientras(self) -> bool: return self.is_("MIENTRAS")
+    def is_funcion(self) -> bool: return self.is_("FUNCION")
+    def is_retornar(self) -> bool: return self.is_("RETORNAR")
+
     # Separadores
     def is_punto_coma(self) -> bool: return self.is_("PUNTO_COMA")
     def is_coma(self) -> bool: return self.is_("COMA")
     def is_lparen(self) -> bool: return self.is_("LPAREN")
     def is_rparen(self) -> bool: return self.is_("RPAREN")
+    def is_lllave(self) -> bool: return self.is_("LLLAVE")
+    def is_rllave(self) -> bool: return self.is_("RLLAVE")
+    def is_dos_puntos(self) -> bool: return self.is_("DOS_PUNTOS")
 
     # Otros
     def is_newline(self) -> bool: return self.is_("NEWLINE")

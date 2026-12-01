@@ -54,6 +54,9 @@ RULES = {
     "COMA":             re.compile(r','),
     "LPAREN":           re.compile(r'\('),
     "RPAREN":           re.compile(r'\)'),
+    "LLLAVE":           re.compile(r'\{'),
+    "RLLAVE":           re.compile(r'\}'),
+    "DOS_PUNTOS":       re.compile(r':'),
 }
 
 # Cuando el scanner lee un IDENTIFIER, revisa si está en esta lista.
@@ -105,6 +108,18 @@ KEYWORDS = {
     "datos":        "DATOS",
     "columnas":     "COLUMNAS",
     "registros":    "REGISTROS",
+
+    # Control de flujo y funciones
+    "si":           "SI",
+    "sino":         "SINO",
+    "mientras":     "MIENTRAS",
+    "funcion":      "FUNCION",
+    "retornar":     "RETORNAR",
+
+    # Tipos de datos
+    "entero":       "TIPO_ENTERO",
+    "flotante":     "TIPO_FLOTANTE",
+    "cadena":       "TIPO_CADENA",
 }
 
 # Patrón para detectar identificadores mal formados:
